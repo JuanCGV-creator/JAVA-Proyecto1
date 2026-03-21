@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distribución de Mercancía - Gestión de Productos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-shipping-fast logo-icon"></i>
+                <h2>Distribución</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="#"><i class="fas fa-box"></i> Productos</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Clientes</a></li>
+                    <li><a href="#"><i class="fas fa-file-invoice"></i> Pedidos</a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> Reportes</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="user-profile">
+                    <span>Bienvenido, Admin</span>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=0D8ABC&color=fff" alt="User">
+                </div>
+            </header>
+
+            <section id="moduleContainer" class="module-section">
+                <!-- El contenido se cargará dinámicamente -->
+            </section>
+        </main>
+    </div>
+
+    <script type="module">
+        import { renderProductos, initProductos } from './js/productos.js';
+        
+        document.addEventListener('DOMContentLoaded', async () => {
+            const container = document.getElementById('moduleContainer');
+            container.innerHTML = renderProductos();
+            await initProductos();
+        });
+    </script>
+</body>
+</html>
