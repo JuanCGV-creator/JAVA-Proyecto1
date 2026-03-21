@@ -109,11 +109,25 @@ function setupEventListeners() {
     document.querySelector('.close-modal')?.addEventListener('click', closeProductModal);
     document.querySelector('.btn-cancelar')?.addEventListener('click', closeProductModal);
     document.getElementById('productForm')?.addEventListener('submit', saveProduct);
+    
+    // Sidebar Toggle for Mobile
+    const sidebar = document.querySelector('.sidebar');
+    const toggle = document.getElementById('sidebarToggle');
+    toggle?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar?.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!sidebar?.contains(e.target) && sidebar?.classList.contains('active')) {
+            sidebar?.classList.remove('active');
+        }
+    });
 }
 
 async function fetchProducts() {
     try {
-        const response = await fetch('./api/productos');
+        const response = await fetch('api/productos');
         const data = await response.json();
         window.allProducts = data.productos || [];
         renderProductsList(window.allProducts);
@@ -132,7 +146,7 @@ function renderProductsList(products) {
     const container = document.getElementById('productsContainer');
     if (!container) return;
 
-    container.innerHTML = products.length === 0 
+    container.innerHTML = products.length === 0
         ? '<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">No se encontraron productos.</div>'
         : '';
 

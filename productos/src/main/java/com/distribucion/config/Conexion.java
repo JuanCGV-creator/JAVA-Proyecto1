@@ -8,9 +8,9 @@ import java.sql.SQLException;
  * Clase para gestionar la conexión a la base de datos MySQL.
  */
 public class Conexion {
-    private static final String URL = "jdbc:mysql://localhost:3306/distribucion_db?serverTimezone=UTC";
+    private static final String URL = "jdbc:mysql://localhost:3306/db_distribucionmercancia_java?serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true";
     private static final String USER = "root";
-    private static final String PASSWORD = ""; // Cambiar según configuración local
+    private static final String PASSWORD = "Daniel142417$";
 
     static {
         try {

@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS distribucion_db;
-USE distribucion_db;
+CREATE DATABASE IF NOT EXISTS db_distribucionmercancia_java;
+USE db_distribucionmercancia_java;
 
 CREATE TABLE IF NOT EXISTS productos (
     id_producto INT AUTO_INCREMENT PRIMARY KEY,
